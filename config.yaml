@@ -1,0 +1,117 @@
+# ETS2 AI Companion System Configuration
+
+# Character configurations
+characters:
+  # Dispatcher - Assigns jobs and provides feedback
+  dispatcher:
+    enabled: true
+    voice: "af_sky"
+    personality: "gruff, professional, occasionally sarcastic"
+  
+  # Co-driver - Rides along and provides commentary
+  codriver:
+    enabled: true
+    voice: "af_bella"
+    personality: "friendly, chatty, safety-conscious"
+  
+  # Navigator - Provides turn-by-turn directions
+  navigator:
+    enabled: true
+    voice: "am_michael"
+    personality: "calm, clear, professional GPS voice"
+  
+  # AI Drivers - Other truck drivers on the road
+  ai_drivers:
+    enabled: true
+    max_count: 3
+    voice_pool:
+      - "am_adam"
+      - "am_liam"
+      - "am_eric"
+
+# Feature flags
+features:
+  autopilot: true
+  navigation: true
+  cb_radio: true
+  voice_input: true
+  traffic_jams: true
+  incidents: true
+
+# Voice input configuration
+voice_input:
+  # Activation mode: "push_to_talk", "voice_activation", or "hybrid"
+  mode: "push_to_talk"
+  
+  # Hotkey for push-to-talk (when mode is "push_to_talk" or "hybrid")
+  hotkey: "Right Ctrl"
+  
+  # Voice Activity Detection threshold in dB (when mode is "voice_activation" or "hybrid")
+  # Lower values = more sensitive, higher values = less sensitive
+  # Typical range: -40 to -20 dB
+  vad_threshold: -30
+  
+  # Play feedback sound when listening starts
+  feedback_sound: true
+
+# External service configurations
+services:
+  # Ollama - Local LLM for dialogue generation
+  ollama:
+    url: "http://localhost:11434"
+    model: "llama3.1:3b"
+  
+  # Kokoro - TTS engine for speech synthesis
+  kokoro:
+    url: "http://localhost:8880/v1"
+  
+  # Whisper - Speech-to-text for voice input
+  whisper:
+    url: "http://localhost:8000/v1"
+    model: "base"  # Options: tiny, base, small, medium, large
+
+# Telemetry settings
+telemetry:
+  poll_rate_hz: 10
+
+# Traffic jam system configuration
+traffic:
+  enabled: true
+  
+  # Probability of traffic jam occurring per hour
+  jam_frequency: 0.3
+  
+  # Duration range for traffic jams (in minutes)
+  min_duration_minutes: 2
+  max_duration_minutes: 10
+  
+  # Rush hour traffic (higher jam frequency during these times)
+  rush_hour_enabled: true
+  rush_hour_times:
+    - "07:00-09:00"
+    - "17:00-19:00"
+
+# Incident system configuration
+incidents:
+  enabled: true
+  
+  # Average number of incidents per hour
+  frequency_per_hour: 2.0
+  
+  # Probability distribution for incident types (must sum to 1.0)
+  types:
+    collision: 0.4    # Two vehicles crashed
+    jackknife: 0.3    # Truck jackknifed across lanes
+    breakdown: 0.2    # Vehicle stopped on shoulder
+    rollover: 0.1     # Vehicle overturned
+  
+  # Severity distribution (must sum to 1.0)
+  severity_distribution:
+    minor: 0.5      # Shoulder only, no lane blockage
+    moderate: 0.3   # 1 lane blocked
+    severe: 0.2     # 2+ lanes blocked
+
+# Audio settings
+audio:
+  volume: 0.8
+  microphone_device: "default"  # Or specify device name
